@@ -70,6 +70,9 @@ button.danger:hover{background:#5f2435}
 .safety-overview strong{display:block;color:var(--cyan);font-size:1.05rem}
 .safety-overview span{display:block;color:var(--muted);font-size:.82rem}
 .safety-disclaimer{border-left:3px solid var(--amber);padding:11px 13px;background:#30271966;border-radius:0 10px 10px 0;color:#ffe3b0;margin-top:14px}
+.validation-status{margin:8px 0 0;font-size:.88rem;color:var(--muted)}
+.validation-status.error{color:var(--rose)}
+.validation-status.ok{color:var(--green)}
 </style>
 </head>
 <body>
@@ -137,7 +140,7 @@ button.danger:hover{background:#5f2435}
 
   <section class="card span12" id="log">
     <h2>Announcement &amp; research log</h2>
-    <p class="muted small">Add links to public sources you have checked, export or import JSON backups, and filter by evidence level. Entries are stored locally in this browser.</p>
+    <p class="muted small">Add links to public sources you have checked, export or import JSON backups with schema validation, copy a status summary, and filter by evidence level. Entries are stored locally in this browser.</p>
     <div class="toolbar">
       <input id="search" type="search" placeholder="Search saved entries…">
       <select id="filter" aria-label="Filter entries by source type">
@@ -146,6 +149,7 @@ button.danger:hover{background:#5f2435}
         <option value="community">Community source</option>
         <option value="unverified">Unverified / needs checking</option>
       </select>
+      <button type="button" class="secondary" id="copySummary">Copy summary</button>
       <button type="button" class="secondary" id="exportLog">Export JSON</button>
       <label class="button secondary" style="cursor:pointer;background:#122437;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:.92rem">
         Import JSON
@@ -153,6 +157,7 @@ button.danger:hover{background:#5f2435}
       </label>
       <button type="button" class="danger" id="clearLog">Clear all</button>
     </div>
+    <p class="validation-status" id="importStatus" role="status" aria-live="polite"></p>
     <div id="logs"><p class="muted">No research entries yet. Add a source below.</p></div>
     <details style="margin-top:12px">
       <summary style="cursor:pointer;color:var(--cyan)">Add a research entry</summary>
@@ -286,9 +291,68 @@ updateClock();setInterval(updateClock,1000);
 document.getElementById('year').textContent=new Date().getFullYear();
 
 const KEY='project2027ResearchEntries';
+const VALID_TYPES=new Set(['official','community','unverified']);
+const LOG_SCHEMA={
+  type:'array',
+  itemKeys:['title','details','url','type','date'],
+  maxTitle:100,
+  maxDetails:700
+};
 let entries=[];try{entries=JSON.parse(localStorage.getItem(KEY)||'[]')}catch{entries=[]}
-const logs=document.getElementById('logs'),search=document.getElementById('search'),filter=document.getElementById('filter');
+const logs=document.getElementById('logs'),search=document.getElementById('search'),filter=document.getElementById('filter'),importStatus=document.getElementById('importStatus');
 function saveEntries(){localStorage.setItem(KEY,JSON.stringify(entries))}
+
+function setImportStatus(message,state=''){
+  importStatus.textContent=message;
+  importStatus.className='validation-status'+(state?' '+state:'');
+}
+
+function isHttpUrl(value){
+  if(typeof value!=='string')return false;
+  try{const parsed=new URL(value.trim());return parsed.protocol==='http:'||parsed.protocol==='https:';}
+  catch{return false;}
+}
+
+function validateResearchLogSchema(parsed){
+  const errors=[];
+  if(!Array.isArray(parsed)){
+    return{valid:false,errors:['Root JSON value must be an array of research entries.'],normalized:[]};
+  }
+  const normalized=[];
+  parsed.forEach((item,index)=>{
+    if(!item||typeof item!=='object'||Array.isArray(item)){
+      errors.push(`Entry #${index+1}: must be a JSON object.`);
+      return;
+    }
+    const keys=Object.keys(item);
+    const unknownKeys=keys.filter(k=>!LOG_SCHEMA.itemKeys.includes(k));
+    if(unknownKeys.length){
+      errors.push(`Entry #${index+1}: unexpected field(s) ${unknownKeys.join(', ')}.`);
+    }
+    const title=typeof item.title==='string'?item.title.trim():'';
+    if(!title)errors.push(`Entry #${index+1}: "title" must be a non-empty string.`);
+    else if(title.length>LOG_SCHEMA.maxTitle)errors.push(`Entry #${index+1}: "title" exceeds ${LOG_SCHEMA.maxTitle} characters.`);
+
+    const details=typeof item.details==='string'?item.details.trim():'';
+    if(!details)errors.push(`Entry #${index+1}: "details" must be a non-empty string.`);
+    else if(details.length>LOG_SCHEMA.maxDetails)errors.push(`Entry #${index+1}: "details" exceeds ${LOG_SCHEMA.maxDetails} characters.`);
+
+    const url=typeof item.url==='string'?item.url.trim():'';
+    if(!isHttpUrl(url))errors.push(`Entry #${index+1}: "url" must be a valid http or https URL.`);
+
+    if(typeof item.type!=='string'||!VALID_TYPES.has(item.type)){
+      errors.push(`Entry #${index+1}: "type" must be one of official, community, or unverified.`);
+    }
+
+    const date=typeof item.date==='string'?item.date.trim():'';
+    if(!date)errors.push(`Entry #${index+1}: "date" must be a non-empty string.`);
+
+    if(!unknownKeys.length&&title&&title.length<=LOG_SCHEMA.maxTitle&&details&&details.length<=LOG_SCHEMA.maxDetails&&isHttpUrl(url)&&VALID_TYPES.has(item.type)&&date){
+      normalized.push({title,details,url,type:item.type,date});
+    }
+  });
+  return{valid:errors.length===0,errors,normalized};
+}
 
 function render(){
   const q=search.value.trim().toLowerCase(),f=filter.value;
@@ -315,9 +379,9 @@ function render(){
 document.getElementById('entryForm').addEventListener('submit',event=>{
   event.preventDefault();
   const url=document.getElementById('entryUrl').value.trim();
-  try{const parsed=new URL(url);if(!['http:','https:'].includes(parsed.protocol))throw Error()}catch{alert('Enter a valid http or https source URL.');return}
+  if(!isHttpUrl(url)){alert('Enter a valid http or https source URL.');return}
   entries.push({title:document.getElementById('entryTitle').value.trim(),details:document.getElementById('entryDetails').value.trim(),url,type:document.getElementById('entryType').value,date:new Date().toLocaleString()});
-  saveEntries();event.target.reset();render();
+  saveEntries();event.target.reset();setImportStatus('Saved new entry locally.','ok');render();
 });
 
 document.getElementById('exportLog').addEventListener('click',()=>{
@@ -330,21 +394,31 @@ document.getElementById('importLog').addEventListener('change',event=>{
   const reader=new FileReader();
   reader.onload=()=>{
     try{
-      const parsed=JSON.parse(String(reader.result||'[]'));
-      if(!Array.isArray(parsed))throw Error();
-      entries=parsed.filter(e=>e&&typeof e.title==='string'&&typeof e.url==='string');
-      saveEntries();render();
-    }catch{alert('Invalid JSON log file.');}
+      const parsed=JSON.parse(String(reader.result||''));
+      const check=validateResearchLogSchema(parsed);
+      if(!check.valid){
+        const preview=check.errors.slice(0,4).join(' ');
+        const extra=check.errors.length>4?` (+${check.errors.length-4} more)`:'';
+        setImportStatus(`Schema validation failed: ${preview}${extra}`,'error');
+        alert(`JSON schema validation failed:\n- ${check.errors.slice(0,8).join('\n- ')}`);
+        return;
+      }
+      entries=check.normalized;
+      saveEntries();
+      setImportStatus(`Validated and imported ${entries.length} research entr${entries.length===1?'y':'ies'}.`,'ok');
+      render();
+    }catch{
+      setImportStatus('Invalid JSON syntax: could not parse file.','error');
+      alert('Invalid JSON log file.');
+    }
   };
   reader.readAsText(file);event.target.value='';
 });
 
 document.getElementById('clearLog').addEventListener('click',()=>{
   if(!entries.length)return;
-  if(confirm('Clear all saved research entries on this device?')){entries=[];saveEntries();render()}
+  if(confirm('Clear all saved research entries on this device?')){entries=[];saveEntries();setImportStatus('Cleared all saved research entries.','');render()}
 });
-
-search.addEventListener('input',render);filter.addEventListener('change',render);render();
 
 const safetyCards=[...document.querySelectorAll('.safety-card')];
 const safetyButtons=[...document.querySelectorAll('[data-safety]')];
@@ -353,6 +427,47 @@ const safetySearch=document.getElementById('safetySearch');
 const safetyFilter=document.getElementById('safetyFilter');
 const safetyBar=document.getElementById('safetyBar');
 let safetyReviews={};try{safetyReviews=JSON.parse(localStorage.getItem(safetyKey)||'{}')}catch{safetyReviews={}}
+
+function getSafetyReviewedCount(){
+  return safetyButtons.reduce((count,btn)=>count+(safetyReviews[btn.dataset.safety]?1:0),0);
+}
+
+function buildSummaryText(){
+  const counts={official:0,community:0,unverified:0};
+  entries.forEach(e=>{if(counts[e.type]!==undefined)counts[e.type]++;});
+  const reviewed=getSafetyReviewedCount();
+  return [
+    'Project 2027 Tracker Summary (Unofficial · Snapshot: 23 Dec 2026)',
+    'Status: YES — listed in group snapshot | Active development: UNKNOWN | Release date: TBA',
+    `Research log entries: ${entries.length} (official: ${counts.official}, community: ${counts.community}, unverified: ${counts.unverified})`,
+    `Safety concept reviews: ${reviewed} / ${safetyButtons.length} (fan-made planning checklist only)`
+  ].join('\n');
+}
+
+const copySummaryBtn=document.getElementById('copySummary');
+copySummaryBtn.addEventListener('click',async()=>{
+  const summary=buildSummaryText();
+  let copied=false;
+  try{
+    if(navigator.clipboard?.writeText){
+      await navigator.clipboard.writeText(summary);
+      copied=true;
+    }
+  }catch{copied=false;}
+  if(!copied){
+    const ta=document.createElement('textarea');
+    ta.value=summary;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{copied=document.execCommand('copy');}catch{copied=false;}
+    ta.remove();
+  }
+  const prev=copySummaryBtn.textContent;
+  copySummaryBtn.textContent=copied?'Copied!':'Copy failed';
+  setImportStatus(copied?'Copied Project 2027 summary to clipboard.':'Clipboard copy blocked by browser.',copied?'ok':'error');
+  setTimeout(()=>{copySummaryBtn.textContent=prev;},1800);
+});
+
+search.addEventListener('input',render);filter.addEventListener('change',render);render();
 
 function renderSafetyReviews(){
   let n=0;
