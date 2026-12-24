@@ -5,20 +5,67 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07111f">
 <meta name="description" content="Independent Project 2027 information and announcement tracker for Roblox Cruise Ship Simulator by Tableboard Studios.">
-<title>Project 2027 | Safety Systems Major Revamp</title>
+<title>Project 2027 | Independent Research Tracker</title>
 <style>
-:root{color-scheme:dark;--bg:#07111f;--panel:#101e30;--panel2:#14263b;--line:#263b55;--text:#edf5ff;--muted:#9eb1c8;--blue:#55aaff;--cyan:#58e0dc;--amber:#ffca72;--green:#75dfaa}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#173c60 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}a{color:var(--cyan)}.wrap{max-width:1120px;margin:auto;padding:24px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.brand{font-weight:800;letter-spacing:.08em;color:var(--cyan);font-size:.82rem}.clock{color:var(--muted);font-variant-numeric:tabular-nums;font-size:.9rem}.hero{padding:58px 0 34px}.eyebrow{color:var(--cyan);font-weight:700;text-transform:uppercase;letter-spacing:.16em;font-size:.76rem}.hero h1{font-size:clamp(2.3rem,7vw,4.8rem);line-height:1.02;margin:12px 0}.hero p{max-width:720px;color:var(--muted);font-size:1.08rem}.pill{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:5px 11px;color:var(--amber);font-size:.78rem;font-weight:700}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{background:linear-gradient(145deg,var(--panel),#0c1929);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}.span8{grid-column:span 8}.span4{grid-column:span 4}.span6{grid-column:span 6}.span12{grid-column:span 12}.card h2,.card h3{margin:0 0 10px}.muted{color:var(--muted)}.status{display:flex;align-items:center;gap:10px;font-size:1.2rem;font-weight:800}.dot{width:11px;height:11px;border-radius:50%;background:var(--amber);box-shadow:0 0 14px #ffca7280}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.stat{background:var(--panel2);padding:13px;border-radius:12px}.stat strong{display:block;font-size:1.1rem}.stat small{color:var(--muted)}.tag{display:inline-block;background:#183653;color:#bfe3ff;border-radius:7px;padding:3px 8px;margin:4px 4px 0 0;font-size:.8rem}.notice{border-left:3px solid var(--amber);padding:10px 13px;background:#30271966;color:#ffe3b0;border-radius:0 10px 10px 0}.list{padding-left:20px;color:var(--muted)}.list li{margin:8px 0}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.toolbar input,.toolbar select,.toolbar button,.entry input,.entry textarea{background:#091727;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit}.toolbar input{flex:1;min-width:180px}.toolbar button{cursor:pointer;background:#164c78;border-color:#286da4}.toolbar button:hover{background:#20689e}.entry{display:grid;gap:9px;margin-top:14px}.entry input,.entry textarea{width:100%}.entry textarea{min-height:80px;resize:vertical}.logitem{padding:14px 0;border-bottom:1px solid var(--line)}.logitem:last-child{border:0}.logitem strong{display:block}.logitem small{color:var(--muted)}.footer{padding:30px 0;color:var(--muted);font-size:.85rem}.footer a{margin-right:14px}.small{font-size:.85rem}
-@media(max-width:760px){.span8,.span4,.span6{grid-column:span 12}.statgrid{grid-template-columns:1fr}.wrap{padding:17px}.hero{padding-top:42px}}
-
-.safety-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px}
-.safety-card{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:15px}
-.safety-card h3{font-size:1rem;margin:0 0 7px}.safety-card p{font-size:.9rem;color:var(--muted);margin:0 0 12px}
-.safety-card button{background:#164c78;color:var(--text);border:1px solid #286da4;border-radius:9px;padding:8px 11px;cursor:pointer}
-.safety-card button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
-.review-state{display:inline-block;font-size:.75rem;font-weight:800;color:var(--amber);margin-bottom:8px}
+:root{color-scheme:dark;--bg:#07111f;--panel:#101e30;--panel2:#14263b;--line:#263b55;--text:#edf5ff;--muted:#9eb1c8;--blue:#55aaff;--cyan:#58e0dc;--amber:#ffca72;--green:#75dfaa;--rose:#ff7b8e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 80% -10%,#173c60 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+a{color:var(--cyan)}
+.wrap{max-width:1160px;margin:auto;padding:24px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);background:rgba(7,17,31,.82);padding:12px 16px;border:1px solid var(--line);border-radius:16px}
+.brand{font-weight:800;letter-spacing:.08em;color:var(--cyan);font-size:.82rem}
+.nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.nav a{color:var(--muted);text-decoration:none;font-size:.85rem;padding:5px 9px;border-radius:8px;border:1px solid transparent}
+.nav a:hover,.nav a:focus-visible{color:var(--text);border-color:var(--line);background:var(--panel2)}
+.clock{color:var(--muted);font-variant-numeric:tabular-nums;font-size:.86rem}
+.hero{padding:52px 0 30px}
+.eyebrow{color:var(--cyan);font-weight:700;text-transform:uppercase;letter-spacing:.16em;font-size:.76rem}
+.hero h1{font-size:clamp(2.3rem,7vw,4.8rem);line-height:1.02;margin:12px 0}
+.hero p{max-width:740px;color:var(--muted);font-size:1.08rem}
+.pill{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:5px 11px;color:var(--amber);font-size:.78rem;font-weight:700;margin-right:8px;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.card{background:linear-gradient(145deg,var(--panel),#0c1929);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}
+.span8{grid-column:span 8}.span4{grid-column:span 4}.span6{grid-column:span 6}.span12{grid-column:span 12}
+.card h2,.card h3{margin:0 0 10px}
+.muted{color:var(--muted)}
+.status{display:flex;align-items:center;gap:10px;font-size:1.2rem;font-weight:800}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--green);box-shadow:0 0 14px #75dfaa80}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.stat{background:var(--panel2);padding:13px;border-radius:12px;border:1px solid rgba(255,255,255,.04)}
+.stat strong{display:block;font-size:1.1rem}.stat small{color:var(--muted)}
+.tag{display:inline-block;background:#183653;color:#bfe3ff;border-radius:7px;padding:3px 8px;margin:4px 4px 0 0;font-size:.8rem}
+.tag.warn{background:#3a2d18;color:var(--amber)}
+.notice{border-left:3px solid var(--amber);padding:10px 13px;background:#30271966;color:#ffe3b0;border-radius:0 10px 10px 0;margin-top:12px}
+.list{padding-left:20px;color:var(--muted)}.list li{margin:8px 0}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
+.toolbar input,.toolbar select,.toolbar button,.entry input,.entry textarea,.entry select{background:#091727;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit}
+.toolbar input{flex:1;min-width:180px}
+button{cursor:pointer;background:#164c78;color:var(--text);border:1px solid #286da4;border-radius:10px;padding:9px 12px;font:inherit}
+button:hover{background:#20689e}
+button.secondary{background:#122437;border-color:var(--line)}
+button.secondary:hover{background:#1a334d}
+button.danger{background:#471d29;border-color:#7d2e44}
+button.danger:hover{background:#5f2435}
+.entry{display:grid;gap:9px;margin-top:14px}
+.entry input,.entry textarea,.entry select{width:100%}
+.entry textarea{min-height:80px;resize:vertical}
+.logitem{padding:14px 0;border-bottom:1px solid var(--line);display:grid;gap:6px}
+.logitem:last-child{border:0}
+.loghead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.logactions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.footer{padding:30px 0;color:var(--muted);font-size:.85rem}
+.footer a{margin-right:14px}.small{font-size:.85rem}
+.progress-wrap{margin-top:12px;background:#091727;border:1px solid var(--line);border-radius:999px;height:12px;overflow:hidden}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--green));transition:width .25s ease}
+@media(max-width:760px){.span8,.span4,.span6{grid-column:span 12}.statgrid{grid-template-columns:1fr}.wrap{padding:16px}.hero{padding-top:34px}}
+.safety-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:16px}
+.safety-card{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:15px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.safety-card h3{font-size:1rem;margin:0 0 6px}.safety-card p{font-size:.9rem;color:var(--muted);margin:0}
+.safety-card button:focus-visible,.toolbar button:focus-visible,.entry button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.review-state{display:inline-block;font-size:.75rem;font-weight:800;color:var(--amber)}
 .review-state.done{color:var(--green)}
-.safety-overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:16px 0}
+.safety-overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:16px 0}
 .safety-overview>div{background:linear-gradient(145deg,#173451,#102438);border:1px solid #315573;border-radius:12px;padding:13px}
 .safety-overview strong{display:block;color:var(--cyan);font-size:1.05rem}
 .safety-overview span{display:block;color:var(--muted);font-size:.82rem}
@@ -27,242 +74,319 @@
 </head>
 <body>
 <div class="wrap">
-<header class="top"><div class="brand">INDEPENDENT PROJECT TRACKER</div><div class="clock" id="clock">Local time: --</div></header>
-<section class="hero">
-<div class="eyebrow">Roblox · Cruise Ship Simulator · 2027 watch</div>
-<h1>PROJECT<br><span style="color:var(--cyan)">2027</span></h1>
-<p>A community information dashboard for monitoring public information about a possible Project 2027 connected with Tableboard Studios’ Cruise Ship Simulator.</p>
-<span class="pill">Unofficial community tracker · Not affiliated with Roblox</span>
+<header class="top">
+  <div class="brand">INDEPENDENT PROJECT TRACKER</div>
+  <nav class="nav" aria-label="Sections">
+    <a href="#status">Status</a>
+    <a href="#log">Research Log</a>
+    <a href="#sources">Sources</a>
+    <a href="#safety-center">Safety Concepts</a>
+  </nav>
+  <div class="clock" id="clock">Local time: --</div>
+</header>
+
+<section class="hero" id="status">
+  <div class="eyebrow">Roblox · Cruise Ship Simulator · 2027 watch</div>
+  <h1>PROJECT<br><span style="color:var(--cyan)">2027</span></h1>
+  <p>A community information dashboard for monitoring public information about a possible Project 2027 connected with Tableboard Studios’ Cruise Ship Simulator.</p>
+  <span class="pill">Unofficial community tracker · Not affiliated with Roblox</span>
+  <span class="pill">Snapshot checked: 23 Dec 2026</span>
 </section>
+
 <main class="grid">
-<section class="card span8">
-<h2>Truthful YES / NO status</h2>
-<div class="status"><span class="dot" style="background:var(--green);box-shadow:0 0 14px #75dfaa80"></span><span>YES — Project 2027 is publicly listed</span></div>
-<p class="muted">A current third-party snapshot of the Tableboard Studios Roblox group lists “Project 2027 (2027) — To be announced.” This supports YES to “Is Project 2027 listed as a Tableboard Studios project?” It does not prove what is being built or that development is actively underway.</p>
-<div class="statgrid">
-<div class="stat"><strong>YES — listed</strong><small>Project 2027 appears in a public group listing</small></div>
-<div class="stat"><strong>UNKNOWN</strong><small>Active development / internal testing</small></div>
-<div class="stat"><strong>TBA</strong><small>Release date or month</small></div>
-</div>
-<p class="small muted">Truthful distinction: public listing is evidence of a named project, not confirmation of its current production stage. No public evidence in the sources checked confirms the proposed safety systems.</p>
-</section>
-<section class="card span4">
-<h2>Quick links</h2>
-<p><a href="https://www.roblox.com/communities/4795028/Tableboard-Studios#!/about" target="_blank" rel="noopener">Tableboard Studios community ↗</a></p>
-<p><a href="https://www.roblox.com/communities/7714371/Tableboard-Studios-Development#!/about" target="_blank" rel="noopener">Tableboard Studios Development ↗</a></p>
-<p><a href="https://www.roblox.com/games/17234598656/Cruise-Ship-Simulator" target="_blank" rel="noopener">Cruise Ship Simulator ↗</a></p>
-<p><a href="https://github.com/Zephplays134/Tableboard-Project-2027" target="_blank" rel="noopener">This project on GitHub ↗</a></p>
-</section>
-<section class="card span6">
-<h2>What is being monitored?</h2>
-<ul class="list">
-<li>Official announcements and developer posts</li>
-<li>Whether development is publicly confirmed</li>
-<li>Internal testing or public testing statements</li>
-<li>Release-window or launch-date announcements</li>
-<li>Confirmed ships, features, and simulator changes</li>
-</ul>
-</section>
-<section class="card span6">
-<h2>Feature watchlist</h2>
-<p class="muted">These are research categories only. They are not confirmed Project 2027 features.</p>
-<div><span class="tag">New ships</span><span class="tag">Ship interiors</span><span class="tag">Safety systems</span><span class="tag">PA announcements</span><span class="tag">Muster drills</span><span class="tag">Weather</span><span class="tag">Lighting</span><span class="tag">Gameplay systems</span><span class="tag">Bug fixes</span></div>
-</section>
-<section class="card span12">
-<h2>Announcement & research log</h2>
-<p class="muted small">Add links to public sources you have checked. Entries are saved in this browser on this device; they are not automatically verified or shared with GitHub.</p>
-<div class="toolbar"><input id="search" type="search" placeholder="Search saved entries…"><select id="filter"><option value="all">All entries</option><option value="official">Official source</option><option value="community">Community source</option><option value="unverified">Unverified / needs checking</option></select></div>
-<div id="logs"><p class="muted">No research entries yet. Add a source below.</p></div>
-<details style="margin-top:12px"><summary style="cursor:pointer;color:var(--cyan)">Add a research entry</summary>
-<form class="entry" id="entryForm">
-<input id="entryTitle" maxlength="100" placeholder="Title or announcement name" required>
-<textarea id="entryDetails" maxlength="700" placeholder="What does the source say? Separate confirmed facts from interpretation." required></textarea>
-<input id="entryUrl" type="url" placeholder="Source URL (https://…)" required>
-<select id="entryType"><option value="official">Official source</option><option value="community">Community source</option><option value="unverified">Unverified / needs checking</option></select>
-<button type="submit">Save entry on this device</button>
-</form></details>
-</section>
-<section class="card span12">
-<h2>How to assess updates</h2>
-<ul class="list">
-<li>Prefer direct posts from the official Roblox communities or developer-owned channels.</li>
-<li>Check the date and original author before treating a screenshot or repost as evidence.</li>
-<li>Do not treat rumors, leaks, fan concepts, or guesses as official confirmation.</li>
-<li>Only change a status after finding a clear source that directly supports the claim.</li>
-</ul>
-<div class="notice">Important: This website is an independent fan-made research tracker. It does not represent Tableboard Studios, its developers, Roblox, or an official Project 2027 announcement.</div>
-</section>
+  <section class="card span8">
+    <h2>Truthful YES / NO status</h2>
+    <div class="status"><span class="dot"></span><span>YES — Project 2027 is publicly listed</span></div>
+    <p class="muted">A current third-party snapshot of the Tableboard Studios Roblox group lists “Project 2027 (2027) — To be announced.” This supports YES to “Is Project 2027 listed as a Tableboard Studios project?” It does not prove what is being built or that development is actively underway.</p>
+    <div class="statgrid">
+      <div class="stat"><strong>YES — listed</strong><small>Project 2027 appears in a public group listing</small></div>
+      <div class="stat"><strong>UNKNOWN</strong><small>Active development / internal testing</small></div>
+      <div class="stat"><strong>TBA</strong><small>Release date or month</small></div>
+    </div>
+    <p class="small muted">Truthful distinction: public listing is evidence of a named project, not confirmation of its current production stage. No public evidence in the sources checked confirms the proposed safety systems.</p>
+  </section>
 
+  <section class="card span4">
+    <h2>Quick links</h2>
+    <p><a href="https://www.roblox.com/communities/4795028/Tableboard-Studios#!/about" target="_blank" rel="noopener">Tableboard Studios community ↗</a></p>
+    <p><a href="https://www.roblox.com/communities/7714371/Tableboard-Studios-Development#!/about" target="_blank" rel="noopener">Tableboard Studios Development ↗</a></p>
+    <p><a href="https://www.roblox.com/games/17234598656/Cruise-Ship-Simulator" target="_blank" rel="noopener">Cruise Ship Simulator ↗</a></p>
+    <p><a href="https://github.com/Zephplays134/Tableboard-Project-2027" target="_blank" rel="noopener">This project on GitHub ↗</a></p>
+  </section>
 
-<section class="card span12">
-<h2>Project identity & evidence snapshot</h2>
-<p class="muted">This dashboard separates what a public listing says from what can actually be established about production. The most recent source check represented here is 23 December 2026; pages and group descriptions can change, so re-open the original source before relying on a status.</p>
-<div class="statgrid">
-<div class="stat"><strong>YES — listed</strong><small>Third-party snapshot of the Tableboard Studios group lists “Project 2027 (2027) — To be announced.”</small></div>
-<div class="stat"><strong>NOT CONFIRMED</strong><small>Whether this is a separate project, a renamed project, or a listing error.</small></div>
-<div class="stat"><strong>NOT ANNOUNCED</strong><small>No verified public release date, month, trailer or full feature list located.</small></div>
-</div>
-<p class="notice">Important distinction: the group listing is evidence that the name appears in a public group snapshot. It is not a developer statement describing the game, proving active production, confirming internal tests, or promising a release in 2027.</p>
-</section>
-<section class="card span6">
-<h2>What is confirmed about the existing game?</h2>
-<ul class="list">
-<li><strong>Developer:</strong> Roblox experience page identifies Tableboard Studios as the creator.</li>
-<li><strong>Game description:</strong> players operate cruise ships and travel between ports in the Mediterranean or Bahamas.</li>
-<li><strong>Published ship examples:</strong> the public description mentions Allegra Class, Vista Class and Oasis Class.</li>
-<li><strong>Development status:</strong> the public game description calls Cruise Ship Simulator a beta / work in progress.</li>
-<li><strong>Latest public game-page update seen in this check:</strong> 20 December 2026. This is the existing game's page metadata, not a Project 2027 update.</li>
-</ul>
-<p class="small muted">These facts describe Cruise Ship Simulator as currently listed. They do not establish which features or ships, if any, will carry into Project 2027.</p>
-</section>
-<section class="card span6">
-<h2>Project 2027: unanswered questions</h2>
-<ul class="list">
-<li>Is Project 2027 a standalone game or a development label?</li>
-<li>Is it a successor, expansion, or separate experience?</li>
-<li>Which ship classes and individual ships are planned?</li>
-<li>Will existing player progress or purchases transfer?</li>
-<li>Will there be public testing, closed testing, or both?</li>
-<li>Will the experience be free, paid access, or use gamepasses?</li>
-<li>Which platforms and performance targets are supported?</li>
-<li>When will a trailer, screenshots, gameplay footage or release window be shared?</li>
-</ul>
-</section>
-<section class="card span12">
-<h2>Development stage tracker — evidence-based</h2>
-<div class="safety-overview">
-<div><strong>1 · Named / listed</strong><span>Supported by the group-listing snapshot.</span></div>
-<div><strong>2 · Design details</strong><span>No complete public design brief found.</span></div>
-<div><strong>3 · Active production</strong><span>Not established by the listing alone.</span></div>
-<div><strong>4 · Internal testing</strong><span>No Project 2027-specific public test evidence verified.</span></div>
-<div><strong>5 · Public testing</strong><span>No public test announcement verified.</span></div>
-<div><strong>6 · Release preparation</strong><span>No confirmed launch window or release checklist.</span></div>
-<div><strong>7 · Released</strong><span>Not confirmed.</span></div>
-</div>
-<p class="muted small">Stages are a research framework, not a claim about the studio's private workflow. A private development group or inaccessible test place should not be treated as proof of Project 2027 testing unless the place is explicitly identified with Project 2027 by a reliable source.</p>
-</section>
-<section class="card span12">
-<h2>Feature research catalogue</h2>
-<p class="muted">The items below are questions to investigate and fan-made ideas. Every item remains <strong>unconfirmed for Project 2027</strong> until a direct developer source supports it.</p>
-<div class="safety-grid">
-<article class="safety-card"><h3>🚢 Ships & fleet</h3><p>Ship classes, individual vessels, deck layouts, bridge design, exterior models, interiors, ship unlocks, fleet progression and ship customization.</p><span class="tag">Unconfirmed</span></article>
-<article class="safety-card"><h3>⚓ Ports & destinations</h3><p>Port list, Mediterranean and Bahamas routes, docking areas, terminals, destination scenery, port schedules and route variety.</p><span class="tag">Unconfirmed</span></article>
-<article class="safety-card"><h3>🧭 Navigation & bridge</h3><p>Helm controls, bridge instruments, navigation displays, autopilot concepts, charts, speed controls and docking assistance.</p><span class="tag">Unconfirmed</span></article>
-<article class="safety-card"><h3>🌦️ Weather & ocean</h3><p>Rain, fog, wind, waves, sea state, storms, cloud layers, changing visibility and weather effects on sailing.</p><span class="tag">Unconfirmed</span></article>
-<article class="safety-card"><h3>🌅 Time, lighting & atmosphere</h3><p>Day/night cycle, sunrise and sunset, nighttime ship lighting, interior lights, reflections and environmental ambience.</p><span class="tag">Unconfirmed</span></article>
-<article class="safety-card"><h3>👥 Passengers & crew</h3><p>NPC passengers, crew activity, embarkation, disembarkation, crowd movement, passenger services and ship-life routines.</p><span class="tag">Unconfirmed</span></article>
-<article class="safety-card"><h3>📣 Announcements & audio</h3><p>Public-address announcements, ship horns, ambient sounds, alarm audio, language options, volume controls and accessibility captions.</p><span class="tag">Unconfirmed</span></article>
-<article class="safety-card"><h3>🛟 Emergency scenarios</h3><p>Training-only muster drills, evacuation education, alarm scenarios, safety signage and crew-response simulations.</p><span class="tag">Unconfirmed</span></article>
-<article class="safety-card"><h3>💰 Economy & progression</h3><p>Ship prices, earning systems, upgrades, rewards, gamepasses, progression balance and whether existing progress transfers.</p><span class="tag">Unconfirmed</span></article>
-<article class="safety-card"><h3>🎮 Multiplayer & social</h3><p>Server sizes, group sailing, crew roles, private servers, matchmaking, chat features and cross-device play.</p><span class="tag">Unconfirmed</span></article>
-<article class="safety-card"><h3>📱 Performance & accessibility</h3><p>Mobile controls, tablet layouts, console support, graphics settings, low-memory performance, captions and readable UI.</p><span class="tag">Unconfirmed</span></article>
-<article class="safety-card"><h3>🧩 Reliability & quality</h3><p>Bug reporting, save reliability, anti-exploit protections, loading performance, server stability and update notes.</p><span class="tag">Unconfirmed</span></article>
-</div>
-</section>
-<section class="card span6">
-<h2>Ships: confirmed vs. proposed</h2>
-<p><strong>Publicly mentioned for the existing Cruise Ship Simulator description:</strong></p>
-<div><span class="tag">Allegra Class</span><span class="tag">Vista Class</span><span class="tag">Oasis Class</span></div>
-<p class="muted">The description does not say these ships are confirmed for Project 2027. Do not label any ship as a Project 2027 vessel without a Project 2027-specific developer source.</p>
-</section>
-<section class="card span6">
-<h2>Testing & release status</h2>
-<ul class="list">
-<li><strong>Internal testing:</strong> Unknown for Project 2027.</li>
-<li><strong>Testing server:</strong> No Project 2027-specific server verified in this source check.</li>
-<li><strong>Public beta:</strong> Not announced.</li>
-<li><strong>Release date/month:</strong> To be announced / not verified.</li>
-<li><strong>Pre-release trailer:</strong> Not found in the sources checked.</li>
-<li><strong>Pricing / gamepasses:</strong> Not announced.</li>
-</ul>
-</section>
-<section class="card span12">
-<h2>Official and supporting source directory</h2>
-<p class="muted">Open the original pages and check their current content. Third-party snapshots are labelled as such and should not override a direct developer announcement.</p>
-<ul class="list">
-<li><a href="https://www.roblox.com/communities/4795028/Tableboard-Studios#!/about" target="_blank" rel="noopener">Tableboard Studios — official Roblox community ↗</a> — primary place to check group description, shout and current project listings.</li>
-<li><a href="https://www.roblox.com/communities/7714371/Tableboard-Studios-Development#!/about" target="_blank" rel="noopener">Tableboard Studios Development — Roblox community ↗</a> — development-group information; access and visibility may be limited.</li>
-<li><a href="https://www.roblox.com/games/17234598656/Cruise-Ship-Simulator" target="_blank" rel="noopener">Cruise Ship Simulator — official Roblox experience page ↗</a> — current public description and game-page updates for the existing game.</li>
-<li><a href="https://www.rolimons.com/group/4795028" target="_blank" rel="noopener">Rolimon's group snapshot ↗</a> — third-party snapshot that currently displays Project 2027 as “To be announced”; not an official studio statement.</li>
-<li><a href="https://discord.com/servers/tableboard-studios-555213279589564446" target="_blank" rel="noopener">Tableboard Studios Discord directory page ↗</a> — community listing; verify any announcement in the actual official server and check who posted it.</li>
-<li><a href="https://sites.google.com/view/tableboardstudios/home" target="_blank" rel="noopener">Tableboard Studios website ↗</a> — studio website and public project information.</li>
-<li><a href="https://github.com/Zephplays134/Project2026-Status" target="_blank" rel="noopener">Related Project 2026 research tracker ↗</a> — separate fan-run project; do not confuse Project 2026 evidence with Project 2027 confirmation.</li>
-</ul>
-</section>
-<section class="card span12">
-<h2>Evidence quality guide</h2>
-<div class="safety-grid">
-<article class="safety-card"><h3>Level A · Direct official evidence</h3><p>Developer announcement, official Roblox group post, official game page, or studio-owned channel with a clear date and author.</p></article>
-<article class="safety-card"><h3>Level B · Supporting public evidence</h3><p>Roblox API metadata or a public listing that can be independently checked. Useful, but it may not explain intent or production status.</p></article>
-<article class="safety-card"><h3>Level C · Third-party snapshot</h3><p>Tracking sites, community directories and archived descriptions. Treat as leads; confirm against the original source.</p></article>
-<article class="safety-card"><h3>Level D · Rumour / concept</h3><p>Leaks without provenance, fan art, speculation, guesses, AI-generated claims or unsourced screenshots. Never use these to change a YES/NO status.</p></article>
-</div>
-</section>
-<section class="card span12">
-<h2>Suggested update checklist</h2>
-<ul class="list">
-<li>Record the exact date and time the source was checked.</li>
-<li>Save the original URL, not only a screenshot or repost.</li>
-<li>Quote only the short phrase needed to support the status.</li>
-<li>Identify whether the source is official, third-party or community-submitted.</li>
-<li>Record what changed compared with the previous check.</li>
-<li>Keep unknowns as “Unknown” rather than converting them into “No” or “Yes”.</li>
-<li>Never infer a release month from a project name containing a year.</li>
-<li>Never treat Cruise Ship Simulator updates as Project 2027 updates unless the developer explicitly connects them.</li>
-</ul>
-</section>
+  <section class="card span6">
+    <h2>What is being monitored?</h2>
+    <ul class="list">
+      <li>Official announcements and developer posts</li>
+      <li>Whether development is publicly confirmed</li>
+      <li>Internal testing or public testing statements</li>
+      <li>Release-window or launch-date announcements</li>
+      <li>Confirmed ships, features, and simulator changes</li>
+    </ul>
+  </section>
 
-<section class="card span12" id="safety-center">
-<h2>Project 2027 — Safety Systems Command Center</h2>
-<p class="muted">Major interface and safety-planning revamp: 20 proposed system areas, review tracking, maintenance concepts and passenger-protection planning. These are fan-made design ideas, not confirmation that Tableboard Studios is developing or implementing them.</p>
-<div class="statgrid">
-<div class="stat"><strong id="safetyReviewed">0 / 20</strong><small>Planning reviews completed</small></div>
-<div class="stat"><strong>Concept only</strong><small>Equipment connection</small></div>
-<div class="stat"><strong>Not verified</strong><small>Project 2027 inclusion</small></div>
-</div>
-<div class="safety-grid">
-<article class="safety-card"><h3>🔥 Fire detection & alarm zones</h3><p>Detector-zone status concepts, alarm-panel fault indicators, event history and routine inspection records.</p><span class="review-state">NOT REVIEWED</span><br><button type="button" data-safety="Fire detection and alarm zones">Mark reviewed</button></article>
-<article class="safety-card"><h3>💨 Smoke & heat detection</h3><p>Separate smoke and heat alerts, sensor trouble reporting, device-test schedules and location labels.</p><span class="review-state">NOT REVIEWED</span><br><button type="button" data-safety="Smoke and heat detection">Mark reviewed</button></article>
-<article class="safety-card"><h3>💧 Sprinkler & water-mist systems</h3><p>Protected-area maps, pump and valve inspection records, pressure-test history and maintenance reminders.</p><span class="review-state">NOT REVIEWED</span><br><button type="button" data-safety="Sprinkler and water-mist systems">Mark reviewed</button></article>
-<article class="safety-card"><h3>🌊 Flood & bilge monitoring</h3><p>Compartment flood-alert concepts, bilge-level indicators, pump maintenance records and escalation notes.</p><span class="review-state">NOT REVIEWED</span><br><button type="button" data-safety="Flood and bilge monitoring">Mark reviewed</button></article>
-<article class="safety-card"><h3>🚪 Watertight doors & integrity</h3><p>Door-position display concepts, closure inspection history and compartment-integrity checklist.</p><span class="review-state">NOT REVIEWED</span><br><button type="button" data-safety="Watertight doors and integrity">Mark reviewed</button></article>
-<article class="safety-card"><h3>⚡ Emergency power & backup</h3><p>Emergency-generator inspection logs, battery backup status records, power-transfer test history and fault notes.</p><span class="review-state">NOT REVIEWED</span><br><button type="button" data-safety="Emergency power and backup">Mark reviewed</button></article>
-<article class="safety-card"><h3>🔦 Emergency lighting & escape routes</h3><p>Deck-by-deck escape-route maps, emergency-light inspection records, signage checks and accessibility notes.</p><span class="review-state">NOT REVIEWED</span><br><button type="button" data-safety="Emergency lighting and escape routes">Mark reviewed</button></article>
-<article class="safety-card"><h3>📢 PA, general alarm & announcements</h3><p>Public-address coverage checklists, alarm audibility test records, multilingual passenger instructions and announcement logs.</p><span class="review-state">NOT REVIEWED</span><br><button type="button" data-safety="PA and general alarm">Mark reviewed</button></article>
-<article class="safety-card"><h3>🛟 Muster & passenger assistance</h3><p>Muster-station assignments, passenger accountability concepts, crew responsibilities and mobility-assistance planning.</p><span class="review-state">NOT REVIEWED</span><br><button type="button" data-safety="Muster and passenger assistance">Mark reviewed</button></article>
-<article class="safety-card"><h3>🛶 Lifesaving equipment readiness</h3><p>Lifeboat and life-raft inspection schedules, lifejacket inventory, expiry reminders and crew-training records.</p><span class="review-state">NOT REVIEWED</span><br><button type="button" data-safety="Lifesaving equipment readiness">Mark reviewed</button></article>
-<article class="safety-card"><h3>🩺 Medical response & first aid</h3><p>Medical-center location guides, first-aid kit inventory, response-role checklists and fictional incident logging.</p><span class="review-state">NOT REVIEWED</span><br><button type="button" data-safety="Medical response and first aid">Mark reviewed</button></article>
-<article class="safety-card"><h3>🌊 Man-overboard response</h3><p>Man-overboard alert workflow concepts, crew notification steps, lookout assignments and response drill records.</p><span class="review-state">NOT REVIEWED</span><br><button type="button" data-safety="Man-overboard response">Mark reviewed</button></article>
-<article class="safety-card"><h3>🧭 Navigation & collision awareness</h3><p>Bridge-watch training concepts, navigational alert examples, visibility notes and collision-avoidance education.</p><span class="review-state">NOT REVIEWED</span><br><button type="button" data-safety="Navigation and collision awareness">Mark reviewed</button></article>
-<article class="safety-card"><h3>🌩️ Severe weather readiness</h3><p>Weather-watch briefings, high-wind and rough-sea passenger notices, outdoor-area closure procedures and drill records.</p><span class="review-state">NOT REVIEWED</span><br><button type="button" data-safety="Severe weather readiness">Mark reviewed</button></article>
-<article class="safety-card"><h3>🔐 Security & restricted-area awareness</h3><p>Access-review checklists, visitor/crew credential concepts, security incident reporting and privacy-conscious audit records.</p><span class="review-state">NOT REVIEWED</span><br><button type="button" data-safety="Security and restricted-area awareness">Mark reviewed</button></article>
-<article class="safety-card"><h3>📡 Backup emergency communications</h3><p>Redundant communication planning, backup announcement procedures, radio-check logs and outage escalation notes.</p><span class="review-state">NOT REVIEWED</span><br><button type="button" data-safety="Backup emergency communications">Mark reviewed</button></article>
-<article class="safety-card"><h3>👩‍✈️ Crew training & drill management</h3><p>Training completion records, drill schedules, role assignments, debrief notes and lessons-learned tracking.</p><span class="review-state">NOT REVIEWED</span><br><button type="button" data-safety="Crew training and drill management">Mark reviewed</button></article>
-<article class="safety-card"><h3>♿ Accessible evacuation planning</h3><p>Accessible route reviews, assistance-point planning, clear signage concepts and passenger-support procedures.</p><span class="review-state">NOT REVIEWED</span><br><button type="button" data-safety="Accessible evacuation planning">Mark reviewed</button></article>
-<article class="safety-card"><h3>🛢️ Environmental spill response</h3><p>Spill-reporting workflow concepts, containment-equipment inventory, crew training records and environmental incident logs.</p><span class="review-state">NOT REVIEWED</span><br><button type="button" data-safety="Environmental spill response">Mark reviewed</button></article>
-<article class="safety-card"><h3>🧰 Preventive maintenance & safety audits</h3><p>Inspection calendars, defect reporting, overdue-maintenance flags, corrective-action tracking and audit history.</p><span class="review-state">NOT REVIEWED</span><br><button type="button" data-safety="Preventive maintenance and safety audits">Mark reviewed</button></article>
-</div>
-<div class="safety-disclaimer"><strong>Safety boundary:</strong> This is a fan-made planning checklist only. “Mark reviewed” records that someone reviewed the idea; it does not test equipment or confirm a real system is safe. Do not add remote controls for real alarms, doors, pumps, generators or lifesaving equipment. Real emergencies must follow official onboard procedures and crew instructions.</div>
-</section>
+  <section class="card span6">
+    <h2>Feature watchlist</h2>
+    <p class="muted">These are research categories only. They are not confirmed Project 2027 features.</p>
+    <div>
+      <span class="tag warn">New ships</span><span class="tag warn">Ship interiors</span><span class="tag warn">Safety systems</span>
+      <span class="tag warn">PA announcements</span><span class="tag warn">Muster drills</span><span class="tag warn">Weather</span>
+      <span class="tag warn">Lighting</span><span class="tag warn">Gameplay systems</span><span class="tag warn">Bug fixes</span>
+    </div>
+  </section>
+
+  <section class="card span12" id="log">
+    <h2>Announcement &amp; research log</h2>
+    <p class="muted small">Add links to public sources you have checked, export or import JSON backups, and filter by evidence level. Entries are stored locally in this browser.</p>
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Search saved entries…">
+      <select id="filter" aria-label="Filter entries by source type">
+        <option value="all">All entries</option>
+        <option value="official">Official source</option>
+        <option value="community">Community source</option>
+        <option value="unverified">Unverified / needs checking</option>
+      </select>
+      <button type="button" class="secondary" id="exportLog">Export JSON</button>
+      <label class="button secondary" style="cursor:pointer;background:#122437;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:.92rem">
+        Import JSON
+        <input type="file" id="importLog" accept="application/json" hidden>
+      </label>
+      <button type="button" class="danger" id="clearLog">Clear all</button>
+    </div>
+    <div id="logs"><p class="muted">No research entries yet. Add a source below.</p></div>
+    <details style="margin-top:12px">
+      <summary style="cursor:pointer;color:var(--cyan)">Add a research entry</summary>
+      <form class="entry" id="entryForm">
+        <input id="entryTitle" maxlength="100" placeholder="Title or announcement name" required>
+        <textarea id="entryDetails" maxlength="700" placeholder="What does the source say? Separate confirmed facts from interpretation." required></textarea>
+        <input id="entryUrl" type="url" placeholder="Source URL (https://…)" required>
+        <select id="entryType" aria-label="Source classification">
+          <option value="official">Official source</option>
+          <option value="community">Community source</option>
+          <option value="unverified">Unverified / needs checking</option>
+        </select>
+        <button type="submit">Save entry on this device</button>
+      </form>
+    </details>
+  </section>
+
+  <section class="card span12">
+    <h2>Project identity &amp; evidence snapshot</h2>
+    <p class="muted">This dashboard separates what a public listing says from what can actually be established about production. The most recent source check represented here is 23 December 2026; pages and group descriptions can change, so re-open the original source before relying on a status.</p>
+    <div class="statgrid">
+      <div class="stat"><strong>YES — listed</strong><small>Third-party snapshot of the Tableboard Studios group lists “Project 2027 (2027) — To be announced.”</small></div>
+      <div class="stat"><strong>NOT CONFIRMED</strong><small>Whether this is a separate project, a renamed project, or a listing error.</small></div>
+      <div class="stat"><strong>NOT ANNOUNCED</strong><small>No verified public release date, month, trailer or full feature list located.</small></div>
+    </div>
+    <p class="notice">Important distinction: the group listing is evidence that the name appears in a public group snapshot. It is not a developer statement describing the game, proving active production, confirming internal tests, or promising a release in 2027.</p>
+  </section>
+
+  <section class="card span6">
+    <h2>What is confirmed about the existing game?</h2>
+    <ul class="list">
+      <li><strong>Developer:</strong> Roblox experience page identifies Tableboard Studios as the creator.</li>
+      <li><strong>Game description:</strong> players operate cruise ships and travel between ports in the Mediterranean or Bahamas.</li>
+      <li><strong>Published ship examples:</strong> the public description mentions Allegra Class, Vista Class and Oasis Class.</li>
+      <li><strong>Development status:</strong> the public game description calls Cruise Ship Simulator a beta / work in progress.</li>
+      <li><strong>Latest public game-page update seen in this check:</strong> 20 December 2026. This is the existing game's page metadata, not a Project 2027 update.</li>
+    </ul>
+  </section>
+
+  <section class="card span6">
+    <h2>Project 2027: unanswered questions</h2>
+    <ul class="list">
+      <li>Is Project 2027 a standalone game or a development label?</li>
+      <li>Is it a successor, expansion, or separate experience?</li>
+      <li>Which ship classes and individual ships are planned?</li>
+      <li>Will existing player progress or purchases transfer?</li>
+      <li>Will there be public testing, closed testing, or both?</li>
+      <li>Will the experience be free, paid access, or use gamepasses?</li>
+      <li>Which platforms and performance targets are supported?</li>
+      <li>When will a trailer, screenshots, gameplay footage or release window be shared?</li>
+    </ul>
+  </section>
+
+  <section class="card span12">
+    <h2>Development stage tracker — evidence-based</h2>
+    <div class="safety-overview">
+      <div><strong>1 · Named / listed</strong><span>Supported by the group-listing snapshot.</span></div>
+      <div><strong>2 · Design details</strong><span>No complete public design brief found.</span></div>
+      <div><strong>3 · Active production</strong><span>Not established by the listing alone.</span></div>
+      <div><strong>4 · Internal testing</strong><span>No Project 2027-specific public test evidence verified.</span></div>
+      <div><strong>5 · Public testing</strong><span>No public test announcement verified.</span></div>
+      <div><strong>6 · Release preparation</strong><span>No confirmed launch window or release checklist.</span></div>
+      <div><strong>7 · Released</strong><span>Not confirmed.</span></div>
+    </div>
+  </section>
+
+  <section class="card span12" id="sources">
+    <h2>Official and supporting source directory</h2>
+    <ul class="list">
+      <li><a href="https://www.roblox.com/communities/4795028/Tableboard-Studios#!/about" target="_blank" rel="noopener">Tableboard Studios — official Roblox community ↗</a></li>
+      <li><a href="https://www.roblox.com/communities/7714371/Tableboard-Studios-Development#!/about" target="_blank" rel="noopener">Tableboard Studios Development — Roblox community ↗</a></li>
+      <li><a href="https://www.roblox.com/games/17234598656/Cruise-Ship-Simulator" target="_blank" rel="noopener">Cruise Ship Simulator — official Roblox experience page ↗</a></li>
+      <li><a href="https://www.rolimons.com/group/4795028" target="_blank" rel="noopener">Rolimon's group snapshot ↗</a></li>
+      <li><a href="https://discord.com/servers/tableboard-studios-555213279589564446" target="_blank" rel="noopener">Tableboard Studios Discord directory page ↗</a></li>
+      <li><a href="https://sites.google.com/view/tableboardstudios/home" target="_blank" rel="noopener">Tableboard Studios website ↗</a></li>
+      <li><a href="https://github.com/Zephplays134/Project2026-Status" target="_blank" rel="noopener">Related Project 2026 research tracker ↗</a></li>
+    </ul>
+  </section>
+
+  <section class="card span12" id="safety-center">
+    <h2>Project 2027 — Safety Systems Command Center</h2>
+    <p class="muted">Major interface and safety-planning revamp: 20 proposed system areas, review tracking, maintenance concepts and passenger-protection planning. These are fan-made design ideas, not confirmation that Tableboard Studios is developing or implementing them.</p>
+    <div class="statgrid">
+      <div class="stat"><strong id="safetyReviewed">0 / 20</strong><small>Planning reviews completed</small></div>
+      <div class="stat"><strong>Concept only</strong><small>Equipment connection</small></div>
+      <div class="stat"><strong>Not verified</strong><small>Project 2027 inclusion</small></div>
+    </div>
+    <div class="progress-wrap" aria-hidden="true"><div class="progress-bar" id="safetyBar"></div></div>
+    <div class="toolbar">
+      <input id="safetySearch" type="search" placeholder="Filter safety concepts…">
+      <select id="safetyFilter" aria-label="Filter safety review state">
+        <option value="all">All concepts</option>
+        <option value="unreviewed">Not reviewed</option>
+        <option value="reviewed">Reviewed</option>
+      </select>
+      <button type="button" class="secondary" id="resetSafety">Reset reviews</button>
+    </div>
+    <div class="safety-grid" id="safetyGrid">
+      <article class="safety-card"><div><h3>🔥 Fire detection &amp; alarm zones</h3><p>Detector-zone status concepts, alarm-panel fault indicators, event history and routine inspection records.</p></div><div><span class="review-state">NOT REVIEWED</span><br><button type="button" data-safety="Fire detection and alarm zones">Mark reviewed</button></div></article>
+      <article class="safety-card"><div><h3>💨 Smoke &amp; heat detection</h3><p>Separate smoke and heat alerts, sensor trouble reporting, device-test schedules and location labels.</p></div><div><span class="review-state">NOT REVIEWED</span><br><button type="button" data-safety="Smoke and heat detection">Mark reviewed</button></div></article>
+      <article class="safety-card"><div><h3>💧 Sprinkler &amp; water-mist systems</h3><p>Protected-area maps, pump and valve inspection records, pressure-test history and maintenance reminders.</p></div><div><span class="review-state">NOT REVIEWED</span><br><button type="button" data-safety="Sprinkler and water-mist systems">Mark reviewed</button></div></article>
+      <article class="safety-card"><div><h3>🌊 Flood &amp; bilge monitoring</h3><p>Compartment flood-alert concepts, bilge-level indicators, pump maintenance records and escalation notes.</p></div><div><span class="review-state">NOT REVIEWED</span><br><button type="button" data-safety="Flood and bilge monitoring">Mark reviewed</button></div></article>
+      <article class="safety-card"><div><h3>🚪 Watertight doors &amp; integrity</h3><p>Door-position display concepts, closure inspection history and compartment-integrity checklist.</p></div><div><span class="review-state">NOT REVIEWED</span><br><button type="button" data-safety="Watertight doors and integrity">Mark reviewed</button></div></article>
+      <article class="safety-card"><div><h3>⚡ Emergency power &amp; backup</h3><p>Emergency-generator inspection logs, battery backup status records, power-transfer test history and fault notes.</p></div><div><span class="review-state">NOT REVIEWED</span><br><button type="button" data-safety="Emergency power and backup">Mark reviewed</button></div></article>
+      <article class="safety-card"><div><h3>🔦 Emergency lighting &amp; escape routes</h3><p>Deck-by-deck escape-route maps, emergency-light inspection records, signage checks and accessibility notes.</p></div><div><span class="review-state">NOT REVIEWED</span><br><button type="button" data-safety="Emergency lighting and escape routes">Mark reviewed</button></div></article>
+      <article class="safety-card"><div><h3>📢 PA, general alarm &amp; announcements</h3><p>Public-address coverage checklists, alarm audibility test records, multilingual passenger instructions and announcement logs.</p></div><div><span class="review-state">NOT REVIEWED</span><br><button type="button" data-safety="PA and general alarm">Mark reviewed</button></div></article>
+      <article class="safety-card"><div><h3>🛟 Muster &amp; passenger assistance</h3><p>Muster-station assignments, passenger accountability concepts, crew responsibilities and mobility-assistance planning.</p></div><div><span class="review-state">NOT REVIEWED</span><br><button type="button" data-safety="Muster and passenger assistance">Mark reviewed</button></div></article>
+      <article class="safety-card"><div><h3>🛶 Lifesaving equipment readiness</h3><p>Lifeboat and life-raft inspection schedules, lifejacket inventory, expiry reminders and crew-training records.</p></div><div><span class="review-state">NOT REVIEWED</span><br><button type="button" data-safety="Lifesaving equipment readiness">Mark reviewed</button></div></article>
+      <article class="safety-card"><div><h3>🩺 Medical response &amp; first aid</h3><p>Medical-center location guides, first-aid kit inventory, response-role checklists and fictional incident logging.</p></div><div><span class="review-state">NOT REVIEWED</span><br><button type="button" data-safety="Medical response and first aid">Mark reviewed</button></div></article>
+      <article class="safety-card"><div><h3>🌊 Man-overboard response</h3><p>Man-overboard alert workflow concepts, crew notification steps, lookout assignments and response drill records.</p></div><div><span class="review-state">NOT REVIEWED</span><br><button type="button" data-safety="Man-overboard response">Mark reviewed</button></div></article>
+      <article class="safety-card"><div><h3>🧭 Navigation &amp; collision awareness</h3><p>Bridge-watch training concepts, navigational alert examples, visibility notes and collision-avoidance education.</p></div><div><span class="review-state">NOT REVIEWED</span><br><button type="button" data-safety="Navigation and collision awareness">Mark reviewed</button></div></article>
+      <article class="safety-card"><div><h3>🌩️ Severe weather readiness</h3><p>Weather-watch briefings, high-wind and rough-sea passenger notices, outdoor-area closure procedures and drill records.</p></div><div><span class="review-state">NOT REVIEWED</span><br><button type="button" data-safety="Severe weather readiness">Mark reviewed</button></div></article>
+      <article class="safety-card"><div><h3>🔐 Security &amp; restricted-area awareness</h3><p>Access-review checklists, visitor/crew credential concepts, security incident reporting and privacy-conscious audit records.</p></div><div><span class="review-state">NOT REVIEWED</span><br><button type="button" data-safety="Security and restricted-area awareness">Mark reviewed</button></div></article>
+      <article class="safety-card"><div><h3>📡 Backup emergency communications</h3><p>Redundant communication planning, backup announcement procedures, radio-check logs and outage escalation notes.</p></div><div><span class="review-state">NOT REVIEWED</span><br><button type="button" data-safety="Backup emergency communications">Mark reviewed</button></div></article>
+      <article class="safety-card"><div><h3>👩‍✈️ Crew training &amp; drill management</h3><p>Training completion records, drill schedules, role assignments, debrief notes and lessons-learned tracking.</p></div><div><span class="review-state">NOT REVIEWED</span><br><button type="button" data-safety="Crew training and drill management">Mark reviewed</button></div></article>
+      <article class="safety-card"><div><h3>♿ Accessible evacuation planning</h3><p>Accessible route reviews, assistance-point planning, clear signage concepts and passenger-support procedures.</p></div><div><span class="review-state">NOT REVIEWED</span><br><button type="button" data-safety="Accessible evacuation planning">Mark reviewed</button></div></article>
+      <article class="safety-card"><div><h3>🛢️ Environmental spill response</h3><p>Spill-reporting workflow concepts, containment-equipment inventory, crew training records and environmental incident logs.</p></div><div><span class="review-state">NOT REVIEWED</span><br><button type="button" data-safety="Environmental spill response">Mark reviewed</button></div></article>
+      <article class="safety-card"><div><h3>🧰 Preventive maintenance &amp; safety audits</h3><p>Inspection calendars, defect reporting, overdue-maintenance flags, corrective-action tracking and audit history.</p></div><div><span class="review-state">NOT REVIEWED</span><br><button type="button" data-safety="Preventive maintenance and safety audits">Mark reviewed</button></div></article>
+    </div>
+    <div class="safety-disclaimer"><strong>Safety boundary:</strong> This is a fan-made planning checklist only. “Mark reviewed” records that someone reviewed the idea; it does not test equipment or confirm a real system is safe. Do not add remote controls for real alarms, doors, pumps, generators or lifesaving equipment. Real emergencies must follow official onboard procedures and crew instructions.</div>
+  </section>
 </main>
+
 <footer class="footer">Project 2027 Tracker · Truthful YES/NO status · Safety Systems Major Revamp · Single-file HTML, CSS and JavaScript · <span id="year"></span><br><a href="https://www.roblox.com/" target="_blank" rel="noopener">Roblox</a><a href="https://github.com/Zephplays134/Tableboard-Project-2027" target="_blank" rel="noopener">GitHub repository</a></footer>
 </div>
+
 <script>
 const clock=document.getElementById('clock');
 function updateClock(){clock.textContent='Local time: '+new Intl.DateTimeFormat(undefined,{dateStyle:'medium',timeStyle:'medium',hour12:true}).format(new Date())}
-updateClock();setInterval(updateClock,1000);document.getElementById('year').textContent=new Date().getFullYear();
+updateClock();setInterval(updateClock,1000);
+document.getElementById('year').textContent=new Date().getFullYear();
+
 const KEY='project2027ResearchEntries';
 let entries=[];try{entries=JSON.parse(localStorage.getItem(KEY)||'[]')}catch{entries=[]}
 const logs=document.getElementById('logs'),search=document.getElementById('search'),filter=document.getElementById('filter');
-function render(){const q=search.value.toLowerCase(),f=filter.value;const shown=entries.filter(e=>(f==='all'||e.type===f)&&[e.title,e.details,e.url].join(' ').toLowerCase().includes(q));logs.replaceChildren();if(!shown.length){const p=document.createElement('p');p.className='muted';p.textContent='No matching entries.';logs.append(p);return}shown.slice().reverse().forEach(e=>{const box=document.createElement('article');box.className='logitem';const title=document.createElement('strong');title.textContent=e.title;const meta=document.createElement('small');meta.textContent=e.type+' · '+e.date;const body=document.createElement('p');body.className='muted';body.textContent=e.details;const link=document.createElement('a');link.href=e.url;link.target='_blank';link.rel='noopener';link.textContent='Open source ↗';box.append(title,meta,body,link);logs.append(box)})}
-document.getElementById('entryForm').addEventListener('submit',event=>{event.preventDefault();const url=document.getElementById('entryUrl').value.trim();try{const parsed=new URL(url);if(!['http:','https:'].includes(parsed.protocol))throw Error()}catch{alert('Enter a valid http or https source URL.');return}entries.push({title:document.getElementById('entryTitle').value.trim(),details:document.getElementById('entryDetails').value.trim(),url,type:document.getElementById('entryType').value,date:new Date().toLocaleString()});localStorage.setItem(KEY,JSON.stringify(entries));event.target.reset();render()});
+function saveEntries(){localStorage.setItem(KEY,JSON.stringify(entries))}
+
+function render(){
+  const q=search.value.trim().toLowerCase(),f=filter.value;
+  const indexed=entries.map((e,idx)=>({...e,idx}));
+  const shown=indexed.filter(e=>(f==='all'||e.type===f)&&[e.title,e.details,e.url].join(' ').toLowerCase().includes(q));
+  logs.replaceChildren();
+  if(!shown.length){const p=document.createElement('p');p.className='muted';p.textContent='No matching entries.';logs.append(p);return}
+  shown.slice().reverse().forEach(e=>{
+    const box=document.createElement('article');box.className='logitem';
+    const head=document.createElement('div');head.className='loghead';
+    const title=document.createElement('strong');title.textContent=e.title;
+    const meta=document.createElement('small');meta.textContent=e.type+' · '+e.date;
+    head.append(title,meta);
+    const body=document.createElement('p');body.className='muted';body.style.margin='0';body.textContent=e.details;
+    const actions=document.createElement('div');actions.className='logactions';
+    const link=document.createElement('a');link.href=e.url;link.target='_blank';link.rel='noopener';link.textContent='Open source ↗';
+    const del=document.createElement('button');del.type='button';del.className='danger';del.textContent='Delete';
+    del.addEventListener('click',()=>{entries.splice(e.idx,1);saveEntries();render()});
+    actions.append(link,del);
+    box.append(head,body,actions);logs.append(box);
+  });
+}
+
+document.getElementById('entryForm').addEventListener('submit',event=>{
+  event.preventDefault();
+  const url=document.getElementById('entryUrl').value.trim();
+  try{const parsed=new URL(url);if(!['http:','https:'].includes(parsed.protocol))throw Error()}catch{alert('Enter a valid http or https source URL.');return}
+  entries.push({title:document.getElementById('entryTitle').value.trim(),details:document.getElementById('entryDetails').value.trim(),url,type:document.getElementById('entryType').value,date:new Date().toLocaleString()});
+  saveEntries();event.target.reset();render();
+});
+
+document.getElementById('exportLog').addEventListener('click',()=>{
+  const blob=new Blob([JSON.stringify(entries,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='project-2027-research-log.json';a.click();URL.revokeObjectURL(a.href);
+});
+
+document.getElementById('importLog').addEventListener('change',event=>{
+  const file=event.target.files?.[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const parsed=JSON.parse(String(reader.result||'[]'));
+      if(!Array.isArray(parsed))throw Error();
+      entries=parsed.filter(e=>e&&typeof e.title==='string'&&typeof e.url==='string');
+      saveEntries();render();
+    }catch{alert('Invalid JSON log file.');}
+  };
+  reader.readAsText(file);event.target.value='';
+});
+
+document.getElementById('clearLog').addEventListener('click',()=>{
+  if(!entries.length)return;
+  if(confirm('Clear all saved research entries on this device?')){entries=[];saveEntries();render()}
+});
+
 search.addEventListener('input',render);filter.addEventListener('change',render);render();
 
+const safetyCards=[...document.querySelectorAll('.safety-card')];
 const safetyButtons=[...document.querySelectorAll('[data-safety]')];
 const safetyKey='project2027SafetyReviews';
+const safetySearch=document.getElementById('safetySearch');
+const safetyFilter=document.getElementById('safetyFilter');
+const safetyBar=document.getElementById('safetyBar');
 let safetyReviews={};try{safetyReviews=JSON.parse(localStorage.getItem(safetyKey)||'{}')}catch{safetyReviews={}}
-function renderSafetyReviews(){let n=0;safetyButtons.forEach(button=>{const done=!!safetyReviews[button.dataset.safety];const label=button.parentElement.querySelector('.review-state');label.textContent=done?'REVIEWED':'NOT REVIEWED';label.classList.toggle('done',done);button.textContent=done?'Undo review':'Mark reviewed';if(done)n++});document.getElementById('safetyReviewed').textContent=n+' / '+safetyButtons.length}
-safetyButtons.forEach(button=>button.addEventListener('click',()=>{const key=button.dataset.safety;safetyReviews[key]=!safetyReviews[key];localStorage.setItem(safetyKey,JSON.stringify(safetyReviews));renderSafetyReviews()}));renderSafetyReviews();
+
+function renderSafetyReviews(){
+  let n=0;
+  const q=safetySearch.value.trim().toLowerCase();
+  const f=safetyFilter.value;
+  safetyCards.forEach(card=>{
+    const button=card.querySelector('[data-safety]');
+    const done=!!safetyReviews[button.dataset.safety];
+    const label=card.querySelector('.review-state');
+    label.textContent=done?'REVIEWED':'NOT REVIEWED';
+    label.classList.toggle('done',done);
+    button.textContent=done?'Undo review':'Mark reviewed';
+    if(done)n++;
+    const matchesText=card.textContent.toLowerCase().includes(q);
+    const matchesFilter=f==='all'||(f==='reviewed'&&done)||(f==='unreviewed'&&!done);
+    card.style.display=(matchesText&&matchesFilter)?'flex':'none';
+  });
+  document.getElementById('safetyReviewed').textContent=n+' / '+safetyButtons.length;
+  safetyBar.style.width=(safetyButtons.length?(n/safetyButtons.length)*100:0)+'%';
+}
+
+safetyButtons.forEach(button=>button.addEventListener('click',()=>{
+  const key=button.dataset.safety;
+  safetyReviews[key]=!safetyReviews[key];
+  localStorage.setItem(safetyKey,JSON.stringify(safetyReviews));
+  renderSafetyReviews();
+}));
+document.getElementById('resetSafety').addEventListener('click',()=>{
+  if(!Object.values(safetyReviews).some(Boolean))return;
+  if(confirm('Reset all 20 safety review statuses?')){safetyReviews={};localStorage.setItem(safetyKey,'{}');renderSafetyReviews()}
+});
+safetySearch.addEventListener('input',renderSafetyReviews);
+safetyFilter.addEventListener('change',renderSafetyReviews);
+renderSafetyReviews();
 </script>
 </body>
 </html>
