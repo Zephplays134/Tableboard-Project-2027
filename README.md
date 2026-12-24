@@ -1,10 +1,22 @@
 # Tableboard Project 2027
 
-Repository for the **Tableboard Project 2027** by [Zephplays134](https://github.com/Zephplays134).
+Independent community information dashboard and research tracker for **Project 2027** connected with Roblox **Cruise Ship Simulator** by [Tableboard Studios](https://www.roblox.com/communities/4795028/Tableboard-Studios#!/about).
 
-## Overview
+> **Disclaimer:** Unofficial, fan-made tracker. Not affiliated with, endorsed by, or representative of Tableboard Studios or Roblox.
 
-This repository houses the 2027 Tableboard project files, prototypes, and documentation.
+## Current Status Snapshot (23 Dec 2026)
+
+- **Listed publicly:** **YES** — Third-party group snapshot lists `Project 2027 (2027) — To be announced`.
+- **Active development / internal testing:** **UNKNOWN**
+- **Release window / date:** **TBA**
+- **Proposed safety systems:** **Unconfirmed** (fan-made planning checklist only)
+
+## What Was Upgraded in `index.html`
+
+- **Sticky navigation bar:** Quick jumps to `#status`, `#log`, `#sources`, and `#safety-center`.
+- **Research log management:** Individual entry deletion, JSON export/import backup, and source-type filtering.
+- **Safety command center upgrades:** Progress bar, keyword search, review-state filter (`All`, `Not reviewed`, `Reviewed`), and one-click reset.
+- **Visual clarity:** Highlighted unconfirmed watchlist tags and added a snapshot-date pill in the hero header.
 
 ## Getting Started
 
@@ -13,12 +25,16 @@ This repository houses the 2027 Tableboard project files, prototypes, and docume
    git clone https://github.com/Zephplays134/Tableboard-Project-2027.git
    cd Tableboard-Project-2027
    ```
-2. Open the project files in your editor or local web server to inspect and run them.
+2. Serve `index.html` locally (or open it directly in a browser):
+   ```bash
+   python3 -m http.server 8080
+   ```
 
-## Structure
+## Repository Structure
 
-- Project files and web assets live in the repository root and subdirectories as the project evolves.
+- `index.html` — Single-file tracker UI, styles, localStorage research log, and 20-item safety concept review checklist.
+- `README.md` — Project overview, status notes, upgrade summary, and setup instructions.
 
 ## Contributing
 
-Contributions, issues, and feature requests are welcome—open an issue or submit a pull request.
+Issues and pull requests are welcome. Please separate verified developer announcements from third-party snapshots, rumors, or fan concepts.
