@@ -4,6 +4,17 @@ The official announcement and update tracker for **Project 2027**, the next proj
 
 > **Official tracker:** maintained by Tableboard Studios for Project 2027. Not affiliated with Roblox Corporation.
 
+![Official tracker](https://img.shields.io/badge/tracker-Official-2ea44f) ![Release year](https://img.shields.io/badge/release_year-2027-1f6feb) ![Platform](https://img.shields.io/badge/platform-Roblox-fb6b1d) ![Status](https://img.shields.io/badge/status-To_be_announced-ffca72)
+
+## Official Notice
+
+This tracker is maintained by **Tableboard Studios**, the developers of Roblox **Cruise Ship Simulator**.
+
+- **Project 2027 is official:** it is listed on the [Tableboard Studios Roblox group](https://www.roblox.com/communities/4795028/Tableboard-Studios#!/about).
+- **Release year is official:** 2027.
+- **Still to be announced:** the release month, trailer and full feature list.
+- **Safety concepts** shown in the command center are Tableboard Studios planning concepts; the final game's contents are not yet confirmed.
+
 ## Current Status Snapshot (23 Dec 2026)
 
 - **Official listing:** **YES** — The Tableboard Studios Roblox group lists `Project 2027 (2027) — To be announced`.
