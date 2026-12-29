@@ -43,6 +43,11 @@ button,a{touch-action:manipulation}
 .tag{display:inline-block;background:#183653;color:#bfe3ff;border-radius:7px;padding:3px 8px;margin:4px 4px 0 0;font-size:.8rem}
 .tag.warn{background:#3a2d18;color:var(--amber)}
 .notice{border-left:3px solid var(--amber);padding:10px 13px;background:#30271966;color:#ffe3b0;border-radius:0 10px 10px 0;margin-top:12px}
+.badge-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.badge{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:700;letter-spacing:.02em}
+.badge b{color:var(--text)}
+.badge span{color:var(--muted)}
+.official-notice{border-left:3px solid var(--green);padding:11px 13px;background:#12291f66;color:#d8f5e8;border-radius:0 10px 10px 0;margin-top:12px}
 .list{padding-left:20px;color:var(--muted)}.list li{margin:8px 0}
 .toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
 .toolbar input,.toolbar select,.toolbar button,.entry input,.entry textarea,.entry select{background:#091727;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit}
@@ -116,6 +121,7 @@ button.danger:hover{background:#5f2435}
   <p>The official update tracker for Project 2027, the next project from Tableboard Studios, developers of Roblox Cruise Ship Simulator.</p>
   <span class="pill">Official Tableboard Studios project tracker · Not affiliated with Roblox Corporation</span>
   <span class="pill">Snapshot checked: <span data-snapshot-short>23 Dec 2026</span></span>
+  <div class="badge-row"><span class="badge"><b>Official tracker</b><span>Tableboard Studios</span></span><span class="badge"><b>Release year</b><span>2027</span></span><span class="badge"><b>Platform</b><span>Roblox</span></span><span class="badge"><b>Status</b><span>To be announced</span></span></div>
 </section>
 
 <main class="grid">
@@ -130,6 +136,7 @@ button.danger:hover{background:#5f2435}
       <div><strong>To be announced</strong><span>Status</span></div>
     </div>
     <p class="notice">Release year 2027 is official. No month, trailer or launch window has been announced yet; this page will carry each announcement as it lands.</p>
+    <div class="official-notice"><strong>Official notice:</strong> this tracker is maintained by Tableboard Studios, the developers of Roblox Cruise Ship Simulator. Project 2027 is official (listed on the Tableboard Studios Roblox group) and the release year 2027 is official. Still to be announced: the release month, trailer and full feature list. Safety concepts are studio planning; the final game's contents are not yet confirmed.</div>
   </section>
 
   <section class="card span12" id="features">
@@ -156,6 +163,7 @@ button.danger:hover{background:#5f2435}
   <section class="card span12" id="updates">
     <h2>Updates</h2>
     <ul class="list">
+      <li><strong>v2.5 · 28 Dec 2026:</strong> official badge row and official notice added to the page.</li>
       <li><strong>v2.4 · 28 Dec 2026:</strong> the tracker is now the official Tableboard Studios project page.</li>
       <li><strong>v2.3 · 28 Dec 2026:</strong> official project profile, features and updates sections added.</li>
       <li><strong>v2.2 · 28 Dec 2026:</strong> mobile-friendly layout pass, touch-sized controls, no sideways scrolling.</li>
