@@ -2,6 +2,15 @@
 
 All notable changes to the Project 2027 tracker. Dates are UTC.
 
+## [2.3] - 2026-12-28
+
+### Added
+
+- Official project profile section: developer, genre, platform, release year (2027) and status per the public group listing, with a truthful note that no month, trailer or launch window has been announced.
+- Project features section: confirmed Cruise Ship Simulator features (operating ships, Mediterranean/Bahamas routes, Allegra/Vista/Oasis classes, live beta) kept clearly separate from the feature areas watched for Project 2027.
+- Updates section: an on-page version history mirroring this changelog.
+- Navigation links to the new Profile, Features and Updates sections.
+
 ## [2.2] - 2026-12-28
 
 ### Added
