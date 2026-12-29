@@ -21,6 +21,7 @@ Independent community information dashboard and research tracker for **Project 2
 - **Storage safety:** research-log and safety-review saves now warn gracefully when browser storage is full or in private mode, instead of failing silently.
 - **Single source of truth:** the snapshot date now lives in one JavaScript constant that updates every display automatically.
 - **Keyboard shortcut:** press `/` anywhere on the page to jump to the research-log search.
+- **Mobile-friendly:** stacked toolbar controls, touch-sized taps, a scrollable section nav, and no sideways scrolling on phones.
 
 ## Getting Started
 
