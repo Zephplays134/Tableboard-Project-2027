@@ -26,8 +26,15 @@ A single-file HTML/CSS/JavaScript dashboard that separates what can actually be 
 - **Single source of truth:** the snapshot date now lives in one JavaScript constant that updates every display automatically.
 - **Keyboard shortcut:** press `/` anywhere on the page to jump to the research-log search.
 - **Mobile-friendly:** stacked toolbar controls, touch-sized taps, a scrollable section nav, and no sideways scrolling on phones.
+- **Official project profile:** developer, genre, platform, release year (2027) and status, presented like an official project page.
+- **Project features:** confirmed Cruise Ship Simulator features separated from the feature areas being watched for Project 2027.
+- **Updates timeline:** an on-page version history mirroring `CHANGELOG.md`.
 
 ## Feature Guide
+
+### Official project profile, features and updates
+
+A profile band states the public listing facts in one place (Tableboard Studios, Cruise Ship Simulator, Roblox, 2027 release year, to-be-announced status), a features section separates what the existing game confirms from the areas being watched for Project 2027, and an updates section lists every tracker version on the page itself.
 
 ### Truthful YES / NO status card
 
