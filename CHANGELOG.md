@@ -8,6 +8,7 @@ All notable changes to the Project 2027 tracker. Dates are UTC.
 
 - The tracker is now presented as the official Tableboard Studios project page: official branding in the header, hero, social-preview tags and footer, official profile wording, and the Safety Systems Command Center presented as studio planning with final game contents not yet confirmed.
 - The "unofficial fan-made tracker" disclaimer is replaced with an official-tracker line (maintained by Tableboard Studios; not affiliated with Roblox Corporation).
+- README now opens with official status badges and an Official Notice section stating what is official and what is still to be announced.
 
 ## [2.3] - 2026-12-28
 
