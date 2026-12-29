@@ -39,21 +39,55 @@ A profile band states the official listing facts in one place (Tableboard Studio
 
 ### Truthful YES / NO status card
 
-The page answers one question with evidence instead of hype: is Project 2027 a real, named Tableboard Studios project, and what is actually confirmed about it. It separates three claims: the group listing is official (the project is real and named); the release year 2027 is official; and the release month, trailer and full feature list are still unannounced. Re-check the original source before relying on any status.
+The status card answers three separate questions independently: is Project 2027 publicly listed (YES), is active development confirmed (UNKNOWN), and is there a release date (TBA). Listing evidence and production evidence are never mixed together.
 
-### Announcement & research log
+### Research log
 
-A local research log with search, source-type filtering (official, community, unverified), per-entry delete, JSON export/import with schema validation, and a one-click copyable status summary. Entries are stored in your browser under `project2027ResearchEntries`.
+- Add entries with a title (max 100 characters), details (max 700), a source URL (http or https), a source type (`official`, `community`, or `unverified`) and the date checked.
+- Entries are stored locally in your browser under the key `project2027ResearchEntries`.
+- Search across title, details and URL, and filter by source type.
+- Delete any single entry; clearing everything asks for confirmation first.
+- **Export JSON** downloads `project-2027-research-log.json`.
+- **Import JSON** validates every entry before anything is applied and shows exactly which entries failed and why. A valid file looks like:
 
-The JSON backup format is validated on import with a written schema: an array of entries, each with `title` (max 100 chars), `details` (max 700 chars), `url` (must be http or https), `type` (one of `official`, `community`, `unverified`), and `date`. Invalid files are rejected with a per-entry error list instead of silently loading broken data.
+```json
+[
+  {
+    "title": "Group listing shows Project 2027",
+    "details": "The Tableboard Studios group description lists Project 2027 (2027) — To be announced.",
+    "url": "https://www.roblox.com/communities/4795028/Tableboard-Studios#!/about",
+    "type": "official",
+    "date": "2026-12-23 14:00"
+  }
+]
+```
+
+Import rules: the file must be a JSON array of objects with exactly the keys `title`, `details`, `url`, `type` and `date`; `url` must be a real http(s) URL; `type` must be one of the three source types; limits above apply. Nothing is saved if validation fails.
 
 ### Safety Systems Command Center
 
 Twenty safety concept areas in planning (fire detection, bilge monitoring, muster drills, emergency power and more). Each card can be marked reviewed or un-reviewed, and the state is stored locally under `project2027SafetyReviews`. The section has a progress bar, keyword search, a review-state filter and a one-click reset. These are Tableboard Studios planning concepts; the on-page disclaimer states that no real equipment is connected and final game contents are not yet confirmed.
 
-### Mobile-friendly layout
+### Copied summary
 
-On phones the tracker stacks its cards, makes buttons and inputs touch-sized, keeps the section nav scrollable, and adds no sideways scrolling. The clock hides on small screens and the research-log toolbar goes vertical.
+The **Copy summary** button puts a plain-text status block on your clipboard: the snapshot date, the YES/UNKNOWN/TBA status line, research-log counts by source type, and the safety-review progress.
+
+### Keyboard and mobile
+
+- Press `/` to jump to the research-log search (ignored while typing in a field).
+- On phones the toolbar stacks full-width, buttons grow to comfortable touch size, the section nav scrolls sideways, and long URLs wrap instead of forcing horizontal scrolling.
+
+### Link previews
+
+Open Graph and Twitter card tags plus an inline ship favicon mean shared links show a proper preview card with the tracker's own description.
+
+### Storage safety
+
+Saving research entries or safety reviews when browser storage is full (or in private browsing) now shows a clear warning instead of failing silently.
+
+### Snapshot date in one place
+
+The snapshot date lives in a single JavaScript constant. Changing it updates the pill, the evidence section and the copied summary everywhere at once.
 
 ## Running Locally
 
@@ -77,7 +111,7 @@ On phones the tracker stacks its cards, makes buttons and inputs touch-sized, ke
 
 ## Contributing
 
-Issues and pull requests are welcome. Please separate official developer announcements from third-party snapshots, rumors, or planning concepts.
+Issues and pull requests are welcome. Please separate verified developer announcements from third-party snapshots, rumors, or planning concepts.
 
 ## License
 
