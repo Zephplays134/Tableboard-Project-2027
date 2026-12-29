@@ -6,6 +6,11 @@
 <meta name="theme-color" content="#07111f">
 <meta name="description" content="Independent Project 2027 information and announcement tracker for Roblox Cruise Ship Simulator by Tableboard Studios.">
 <title>Project 2027 | Independent Research Tracker</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ctext%20y%3D%27.9em%27%20font-size%3D%2790%27%3E%26%23128678%3B%26%2365039%3B%3C%2Ftext%3E%3C%2Fsvg%3E">
+<meta property="og:title" content="Project 2027 | Independent Research Tracker">
+<meta property="og:description" content="Independent Project 2027 information and announcement tracker for Roblox Cruise Ship Simulator by Tableboard Studios.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
 <style>
 :root{color-scheme:dark;--bg:#07111f;--panel:#101e30;--panel2:#14263b;--line:#263b55;--text:#edf5ff;--muted:#9eb1c8;--blue:#55aaff;--cyan:#58e0dc;--amber:#ffca72;--green:#75dfaa;--rose:#ff7b8e}
 *{box-sizing:border-box}
@@ -93,7 +98,7 @@ button.danger:hover{background:#5f2435}
   <h1>PROJECT<br><span style="color:var(--cyan)">2027</span></h1>
   <p>A community information dashboard for monitoring public information about a possible Project 2027 connected with Tableboard Studios’ Cruise Ship Simulator.</p>
   <span class="pill">Unofficial community tracker · Not affiliated with Roblox</span>
-  <span class="pill">Snapshot checked: 23 Dec 2026</span>
+  <span class="pill">Snapshot checked: <span data-snapshot-short>23 Dec 2026</span></span>
 </section>
 
 <main class="grid">
@@ -177,7 +182,7 @@ button.danger:hover{background:#5f2435}
 
   <section class="card span12">
     <h2>Project identity &amp; evidence snapshot</h2>
-    <p class="muted">This dashboard separates what a public listing says from what can actually be established about production. The most recent source check represented here is 23 December 2026; pages and group descriptions can change, so re-open the original source before relying on a status.</p>
+    <p class="muted">This dashboard separates what a public listing says from what can actually be established about production. The most recent source check represented here is <span data-snapshot-long>23 December 2026</span>; pages and group descriptions can change, so re-open the original source before relying on a status.</p>
     <div class="statgrid">
       <div class="stat"><strong>YES — listed</strong><small>Third-party snapshot of the Tableboard Studios group lists “Project 2027 (2027) — To be announced.”</small></div>
       <div class="stat"><strong>NOT CONFIRMED</strong><small>Whether this is a separate project, a renamed project, or a listing error.</small></div>
@@ -285,6 +290,10 @@ button.danger:hover{background:#5f2435}
 </div>
 
 <script>
+const SNAPSHOT_SHORT='23 Dec 2026';
+const SNAPSHOT_LONG='23 December 2026';
+document.querySelectorAll('[data-snapshot-short]').forEach(el=>{el.textContent=SNAPSHOT_SHORT});
+document.querySelectorAll('[data-snapshot-long]').forEach(el=>{el.textContent=SNAPSHOT_LONG});
 const clock=document.getElementById('clock');
 function updateClock(){clock.textContent='Local time: '+new Intl.DateTimeFormat(undefined,{dateStyle:'medium',timeStyle:'medium',hour12:true}).format(new Date())}
 updateClock();setInterval(updateClock,1000);
@@ -300,7 +309,10 @@ const LOG_SCHEMA={
 };
 let entries=[];try{entries=JSON.parse(localStorage.getItem(KEY)||'[]')}catch{entries=[]}
 const logs=document.getElementById('logs'),search=document.getElementById('search'),filter=document.getElementById('filter'),importStatus=document.getElementById('importStatus');
-function saveEntries(){localStorage.setItem(KEY,JSON.stringify(entries))}
+function saveEntries(){
+  try{localStorage.setItem(KEY,JSON.stringify(entries))}
+  catch{setImportStatus('Could not save to this browser (storage full or private mode). Entries still show here but may not survive a reload.','error')}
+}
 
 function setImportStatus(message,state=''){
   importStatus.textContent=message;
@@ -437,7 +449,7 @@ function buildSummaryText(){
   entries.forEach(e=>{if(counts[e.type]!==undefined)counts[e.type]++;});
   const reviewed=getSafetyReviewedCount();
   return [
-    'Project 2027 Tracker Summary (Unofficial · Snapshot: 23 Dec 2026)',
+    `Project 2027 Tracker Summary (Unofficial · Snapshot: ${SNAPSHOT_SHORT})`,
     'Status: YES — listed in group snapshot | Active development: UNKNOWN | Release date: TBA',
     `Research log entries: ${entries.length} (official: ${counts.official}, community: ${counts.community}, unverified: ${counts.unverified})`,
     `Safety concept reviews: ${reviewed} / ${safetyButtons.length} (fan-made planning checklist only)`
@@ -492,16 +504,25 @@ function renderSafetyReviews(){
 safetyButtons.forEach(button=>button.addEventListener('click',()=>{
   const key=button.dataset.safety;
   safetyReviews[key]=!safetyReviews[key];
-  localStorage.setItem(safetyKey,JSON.stringify(safetyReviews));
+  try{localStorage.setItem(safetyKey,JSON.stringify(safetyReviews))}catch{}
   renderSafetyReviews();
 }));
 document.getElementById('resetSafety').addEventListener('click',()=>{
   if(!Object.values(safetyReviews).some(Boolean))return;
-  if(confirm('Reset all 20 safety review statuses?')){safetyReviews={};localStorage.setItem(safetyKey,'{}');renderSafetyReviews()}
+  if(confirm('Reset all 20 safety review statuses?')){safetyReviews={};try{localStorage.setItem(safetyKey,'{}')}catch{};renderSafetyReviews()}
 });
 safetySearch.addEventListener('input',renderSafetyReviews);
 safetyFilter.addEventListener('change',renderSafetyReviews);
 renderSafetyReviews();
+
+document.addEventListener('keydown',event=>{
+  if(event.key!=='/'||event.defaultPrevented)return;
+  const t=event.target;
+  if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;
+  event.preventDefault();
+  search.focus();
+  search.scrollIntoView({behavior:'smooth',block:'center'});
+});
 </script>
 </body>
 </html>
