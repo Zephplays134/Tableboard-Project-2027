@@ -17,6 +17,10 @@ Independent community information dashboard and research tracker for **Project 2
 - **Research log management:** Individual entry deletion, JSON export/import backup, and source-type filtering.
 - **Safety command center upgrades:** Progress bar, keyword search, review-state filter (`All`, `Not reviewed`, `Reviewed`), and one-click reset.
 - **Visual clarity:** Highlighted unconfirmed watchlist tags and added a snapshot-date pill in the hero header.
+- **Link previews:** Open Graph and Twitter card tags plus an inline ship favicon, so shared links show a proper preview card.
+- **Storage safety:** research-log and safety-review saves now warn gracefully when browser storage is full or in private mode, instead of failing silently.
+- **Single source of truth:** the snapshot date now lives in one JavaScript constant that updates every display automatically.
+- **Keyboard shortcut:** press `/` anywhere on the page to jump to the research-log search.
 
 ## Getting Started
 
