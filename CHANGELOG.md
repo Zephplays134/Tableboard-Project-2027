@@ -2,6 +2,13 @@
 
 All notable changes to the Project 2027 tracker. Dates are UTC.
 
+## [2.4] - 2026-12-28
+
+### Changed
+
+- The tracker is now presented as the official Tableboard Studios project page: official branding in the header, hero, social-preview tags and footer, official profile wording, and the Safety Systems Command Center presented as studio planning with final game contents not yet confirmed.
+- The "unofficial fan-made tracker" disclaimer is replaced with an official-tracker line (maintained by Tableboard Studios; not affiliated with Roblox Corporation).
+
 ## [2.3] - 2026-12-28
 
 ### Added
@@ -10,7 +17,6 @@ All notable changes to the Project 2027 tracker. Dates are UTC.
 - Project features section: confirmed Cruise Ship Simulator features (operating ships, Mediterranean/Bahamas routes, Allegra/Vista/Oasis classes, live beta) kept clearly separate from the feature areas watched for Project 2027.
 - Updates section: an on-page version history mirroring this changelog.
 - Navigation links to the new Profile, Features and Updates sections.
-
 ## [2.2] - 2026-12-28
 
 ### Added
