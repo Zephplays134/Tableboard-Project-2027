@@ -2,6 +2,12 @@
 
 All notable changes to the Project 2027 tracker. Dates are UTC.
 
+## [2.5] - 2026-12-28
+
+### Added
+
+- Official badge row in the hero (official tracker, release year 2027, platform Roblox, status to be announced) and an Official notice block in the profile section stating who maintains the tracker and what is still to be announced.
+
 ## [2.4] - 2026-12-28
 
 ### Changed
